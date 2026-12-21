@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|18:30 | 1 | Remplissage des trous : ajout de la langue fr, des balises `<ul>` ajout de detail.html dans la balise de lien `<a>`, 2 nouvelles lignes d'équipements, ajout de la balise `<footer>` . Validateur html passé|Le service de validator.w3.org ne marchait pas au moment du test. Ne pas utiliser `<h1>`, `<h2>` et `<table>` dans `<ul>` . | J'ai utilisé https://validatehtml.com/ pour valider le html. Remplacement de `<ul>` par `<div>` et ajout de `<ul>` avant `<li>`|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : `meta viewport` sert à indiquer au navigateur d'utiliser la largeur réelle de l'écran, pour que la page s'affiche correctement sur mobile. 
+On sépare `thead` et `tbody` pour différencier le titre des colonnes des données du tableau.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
