@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 |18:30 | 1 | Remplissage des trous : ajout de la langue fr, des balises `<ul>` ajout de detail.html dans la balise de lien `<a>`, 2 nouvelles lignes d'équipements, ajout de la balise `<footer>` . Validateur html passé|Le service de validator.w3.org ne marchait pas au moment du test. Ne pas utiliser `<h1>`, `<h2>` et `<table>` dans `<ul>` . | J'ai utilisé https://validatehtml.com/ pour valider le html. Remplacement de `<ul>` par `<div>` et ajout de `<ul>` avant `<li>`|
 |10:30 | 2 | Remplissage des trous : ajout des names manquants dans les `<input>`, type de bouton pour submit, type des inputs, et les équipements manquants. Test de la validation des champs | Aucune | |
 |10:44 | 3 | Ajout d'un navbar avec toggle et ses éléments. Mise en conteneur du main et ajustement de l'espace verticale. Modification de `<table>` : ajout des class pour les rayures, hover et couleurs des états. Ajout de class sur les boutons, ajustement des inputs et labels au style de bootstrap ainsi que mise en coté du footer| Les éléments pour les liens n'étaient pas côte à côte  | Utilisation de `navbar-item` au lieu de `navbar-brand` |
-| | 4 | | | |
+|14:30 | 4 | Ouvrir les pages dans le navigateur, capture d'écran sur toutes les pages| En 360px la page de liste contenant le tableau n'était pas responsive | Ajout d'un `<div>` contenant la class `table-responsive` pour permettre la responsivité|
 | | 5 | | | |
 | | 6 | | | |
 
@@ -52,7 +52,7 @@ On sépare `thead` et `tbody` pour différencier le titre des colonnes des donn�
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigateur se replie en bas de 768 px, c'est `navbar-expand-md` qui permet de savoir cela car -md correspond à 768px.
 
 ---
 
