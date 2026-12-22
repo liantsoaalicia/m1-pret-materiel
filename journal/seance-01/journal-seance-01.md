@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |18:30 | 1 | Remplissage des trous : ajout de la langue fr, des balises `<ul>` ajout de detail.html dans la balise de lien `<a>`, 2 nouvelles lignes d'équipements, ajout de la balise `<footer>` . Validateur html passé|Le service de validator.w3.org ne marchait pas au moment du test. Ne pas utiliser `<h1>`, `<h2>` et `<table>` dans `<ul>` . | J'ai utilisé https://validatehtml.com/ pour valider le html. Remplacement de `<ul>` par `<div>` et ajout de `<ul>` avant `<li>`|
-| | 2 | | | |
+|10:30 | 2 | Remplissage des trous : ajout des names manquants dans les `<input>`, type de bouton pour submit, type des inputs, et les équipements manquants | Aucune | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ On sépare `thead` et `tbody` pour différencier le titre des colonnes des donn�
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : `id` sert à référencier l'identifiant de l'input pour servir à Javascript et aussi ça relie l'input au label, tandis que `name` servira d'identifiant pour prendre la valeur de l'input. Donc ce sera `name` qui servira à PHP.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
