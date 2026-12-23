@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Équipements | Prêt de matériel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <a class="navbar-brand" href="#">Prêt de matériel</a>
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButtonLight" data-bs-toggle="dropdown" aria-expanded="false">
+          Choisir le thème
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButtonLight">
+          <li><a class="dropdown-item" href="#" data-theme="light">Light</a></li>
+          <li><a class="dropdown-item" href="#" data-theme="dark">Dark</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h2>Équipements</h2>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VP-001</td><td>Vidéoprojecteur</td><td class="table-success">Disponible</td>
+            <td><a href="detail.php" class="btn btn-outline-primary">Voir</a></td>
+          </tr>
+          <tr>
+            <td>VP-002</td><td>Ordinateur portable</td><td class="table-warning">Prêté</td>
+            <td><a href="detail.php" class="btn btn-outline-primary">Voir</a></td>
+          </tr>
+          <tr>
+            <td>VP-003</td><td>Rallonge</td><td class="table-danger">En panne</td>
+            <td><a href="detail.php" class="btn btn-outline-primary">Voir</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <span class="border"></span>
+  <footer class="container py-4">
+    <p class="text-secondary text-center">© 2026 ITUniversity</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const html = document.documentElement;
+
+    html.setAttribute("data-bs-theme", localStorage.getItem("theme") || "light");
+
+    document.querySelectorAll("[data-theme]").forEach((lien) => {
+      lien.addEventListener("click", (e) => {
+        e.preventDefault();
+        const theme = lien.dataset.theme;
+        html.setAttribute("data-bs-theme", theme);
+        localStorage.setItem("theme", theme);
+      });
+    });
+  </script>
+</body>
+</html>
