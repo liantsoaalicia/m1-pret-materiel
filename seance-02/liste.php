@@ -1,3 +1,13 @@
+<?php
+
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -48,18 +58,27 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>VP-001</td><td>Vidéoprojecteur</td><td class="table-success">Disponible</td>
-            <td><a href="detail.php" class="btn btn-outline-primary">Voir</a></td>
-          </tr>
-          <tr>
-            <td>VP-002</td><td>Ordinateur portable</td><td class="table-warning">Prêté</td>
-            <td><a href="detail.php" class="btn btn-outline-primary">Voir</a></td>
-          </tr>
-          <tr>
-            <td>VP-003</td><td>Rallonge</td><td class="table-danger">En panne</td>
-            <td><a href="detail.php" class="btn btn-outline-primary">Voir</a></td>
-          </tr>
+          <?php 
+            if(count($equipements) > 0) { ?>
+                <?php foreach ($equipements as $eq) : ?>
+                  <tr>
+                    <td><?= e($eq['reference'])?></td>
+                    <td><?= e($eq['designation'])?></td>
+                    <td class="<?= 
+                      match ($eq['etat']) {
+                        'Disponible' => 'table-success',
+                        'Prêté' => 'table-warning',
+                        'En panne' => 'table-danger',
+                      } 
+                    ?>">
+                      <?= e($eq['etat']) ?>
+                    </td>
+                    <td><a href="detail.php?id=<?= (int) $eq['id'] ?>" class="btn btn-outline-primary">Voir</a></td>
+                  </tr>
+                <?php endforeach ?> 
+            <?php } else { ?>
+              <p>Aucun équipement</p>      
+            <?php } ?>
         </tbody>
       </table>
     </div>

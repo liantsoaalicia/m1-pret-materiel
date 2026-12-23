@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 19:30 | 1 | Ajout du pilote de la base de donnée dans le chemin de connexion, arrangement du script de la base ce qui concerne les types, detection du comportement de `init.php` | Au départ, je pensais que les lignes dans la base de donnée restaient tel quel parce que reference est unique | J'ai bien remarqué la ligne dans schema.sql qui supprime les tables si elles existent |
-| | 2 | | | |
+|20:15 | 2 | Ajout de query devant la requete sql, et fetchAll pour prendre toutes les lignes concernées. Appel de la fonction `e` défini dans `db.php` pour afficher les valeurs en html. Ajout d'une condition dans la class de la colonne correspondante à l'état pour modifier les couleurs qui s'affichent selon l'état de l'équipement. Ajout d'une dernière condition en cas de liste vide. | Aucune | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,7 +49,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : `<?= ... ?>` et `<?php echo ... ?>` n'ont aucune différence parce que `<?= ... ?>` affiche directement la valeur comme ça `<?php echo ... ?>` grace à `echo`. 
+On a mis `(int)` devant `$eq['id']` parce que la valeur renvoyé est un String et on doit le parser en int pour que ce soit un vrai chiffre comme id renvoyé à la page de détail.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
@@ -104,25 +105,24 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 2, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : J'avais mis un bloc de if et j'ai fermé l'accolade dans un bloc php puis j'ai ouvert un nouveau bloc php pour le `else` et ca ne retrouve pas le `if` correspondant à cela. 
+- **Prompt envoyé** : C'est quoi la difference si je met un <?php if { ?> <?php } ?> puis je le ferme comme ca et apres en bas je fais un <?php else { ?> <?php } ?> ? Ca ne trouve pas le if en haut ou bien ? parce que ca dit unexpected token else
+- **Réponse retenue** (résumé) : Oui, c'est exactement ça : ton } a déjà terminé le if en entier. Quand PHP arrive au else, il n'y a plus aucun if ouvert à rattacher — d'où l'erreur.
+- **Réponse rejetée ou modifiée**, avec la raison : -
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : J'ai juste testé dans vs code et l'erreur a disparu
+- **Apprentissage** (une phrase, avec vos mots) : Je savais que ça ne trouvait pas le if correspondant, mais j'ignorais qu'il y aurait une différence si je commence le `else` dans un nouveau bloc php.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
+- **Partie / niveau** : 
+- **Essai seul avant le prompt** : 
 - **Prompt envoyé** :
 - **Réponse retenue** :
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** :
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
