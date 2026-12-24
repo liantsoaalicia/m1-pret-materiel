@@ -38,3 +38,15 @@ function getAllAvailableEquipments(PDO $pdo) {
     $statement = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference");
     return $statement->fetchAll();
 }
+
+function updateStateEquipment(PDO $pdo, $id) {
+    $etat = 'Prêté';
+    $sql = 'UPDATE equipements SET etat = ? WHERE id = ?';
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$etat, $id]);
+}
+
+function validatePret(PDO $pdo, $equipement_id, $emprunteur, $email, $date_sortie, $date_retour_prevue, $date_retour_effective, $remarques) {
+    insertPret($pdo, $equipement_id, $emprunteur, $email, $date_sortie, $date_retour_prevue, $date_retour_effective, $remarques);
+    updateStateEquipment($pdo, $equipement_id);
+}

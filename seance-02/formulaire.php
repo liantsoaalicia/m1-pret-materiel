@@ -3,7 +3,7 @@
 
     $pdo = connecter();
     $equipments = getAllAvailableEquipments($pdo);
-    $message = ''; $erreur = '';
+    $erreur = '';
     $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
     $erreurs = [];
 
@@ -25,7 +25,7 @@
         if($emprunter === '') {
             $erreurs[] = "Le nom de l'emprunter est obligatoire.";
         } if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = "L'e-mail n'est pas valide.";
+            $erreurs[] = "L'email n'est pas valide.";
         } 
         
         if ($date_sortie === '' || $date_retour === '') {
@@ -35,14 +35,15 @@
         }
 
         $equipementChoisi = getEquipmentById($pdo, $equipement_id);
-        if($equipementChoisi['etat'] !== 'Disponible') {
+        if(!$equipementChoisi || $equipementChoisi['etat'] !== 'Disponible') {
             $erreurs[] = "L'equipement doit etre disponible.";
         }
 
         if (!$erreurs) {
             try {
-                insertPret($pdo, $equipement_id, $emprunter, $email, $date_sortie, $date_retour, NULL, $remarques);
-                $message = "Prêt enregistré.";
+                validatePret($pdo, $equipement_id, $emprunter, $email, $date_sortie, $date_retour, NULL, $remarques);
+                header('Location: liste.php');
+                exit;
             } catch(PDOException $e) {
                 $erreur = "L'enregistrement a échoué.";
             }
@@ -105,10 +106,6 @@
 
     <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
     </form>
-
-    <?php if($message): ?>
-        <div class="alert alert-success"><?= e($message) ?></div>
-    <?php endif ?>
 
     <?php if ($erreur): ?>
         <div class="alert alert-danger"><?= e($erreur) ?></div>

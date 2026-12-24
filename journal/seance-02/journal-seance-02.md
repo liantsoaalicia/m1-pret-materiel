@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 19:30 | 1 | Ajout du pilote de la base de donnée dans le chemin de connexion, arrangement du script de la base ce qui concerne les types, detection du comportement de `init.php` | Au départ, je pensais que les lignes dans la base de donnée restaient tel quel parce que reference est unique | J'ai bien remarqué la ligne dans schema.sql qui supprime les tables si elles existent |
 |20:15 | 2 | Ajout de query devant la requete sql, et fetchAll pour prendre toutes les lignes concernées. Appel de la fonction `e` défini dans `db.php` pour afficher les valeurs en html. Ajout d'une condition dans la class de la colonne correspondante à l'état pour modifier les couleurs qui s'affichent selon l'état de l'équipement. Ajout d'une dernière condition en cas de liste vide. | Aucune | |
-|16:15 | 3 | - Création d'une fonction insertPret dans db.php pour insérer un pret dans la bdd, recuperation des valeurs POST dans le formulaire et ajout de message en cas de succès et meme d'echec. - Ajout d'une fonction getAllAvailableEquipments. - Ajout de l'id lorsqu'on clique sur le bouton "Emprunter" dans detail.php. Ensuite, j'ai pris le $_GET id dans formulaire.php et mis une condition selected dans la liste deroulante si cet id est différent de 0. - Ajout des conditions pour valider les données à enregistrer telles que les noms obligatoires etc, ajout de message d'erreur. - Ajout de nouvelles variables pour garder les valeurs en cas d'erreur sur les validations. | - Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. - Je ne sais pas faire de regex concernant la syntaxe de l'email | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. -On utilise `FILTER_VALIDATE_EMAIL` de php. -  |
+|16:15 | 3 | - Création d'une fonction insertPret dans db.php pour insérer un pret dans la bdd, recuperation des valeurs POST dans le formulaire et ajout de message en cas de succès et meme d'echec. - Ajout d'une fonction getAllAvailableEquipments. - Ajout de l'id lorsqu'on clique sur le bouton "Emprunter" dans detail.php. Ensuite, j'ai pris le $_GET id dans formulaire.php et mis une condition selected dans la liste deroulante si cet id est différent de 0. - Ajout des conditions pour valider les données à enregistrer telles que les noms obligatoires etc, ajout de message d'erreur. - Ajout de nouvelles variables pour garder les valeurs en cas d'erreur sur les validations. - Ajout d'une fonction validatePret pour la transaction et appel de cette fonction dans formulaire.php. - | - Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. - Je ne sais pas faire de regex concernant la syntaxe de l'email | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. -On utilise `FILTER_VALIDATE_EMAIL` de php. -  |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -54,7 +54,7 @@ On a mis `(int)` devant `$eq['id']` parce que la valeur renvoyé est un String e
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Apres un enregistrement dans `formulaire.php` si on actualise ca ne change rien parce que la page a deja été redirigé vers `liste.php`. Oui le resultat serait la meme juste que au lieu de rediriger ce serait un message d'erreur qui s'afficherait. 
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -70,12 +70,12 @@ On a mis `(int)` devant `$eq['id']` parce que la valeur renvoyé est un String e
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Affichage des messages d'erreurs sur les champs qu'il faut valider | OUI |
+| E-mail invalide | Affichage d'un message : L'email n'est pas valide | OUI |
+| Retour antérieur à la sortie | Affichage d'un message : Le retour prévu ne peut pas précéder la sortie | OUI |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Nouvelle ligne de prêt, update de l'état de l'equipement | OUI |
+| Actualisation (F5) après enregistrement | Ca retire l'equipement qu'on vient d'enregistrer tout à l'heure de la liste déroulante | OUI |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Message d'erreur : L'equipement doit etre disponible | OUI |
 
 ---
 
