@@ -33,8 +33,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 19:30 | 1 | Ajout du pilote de la base de donnée dans le chemin de connexion, arrangement du script de la base ce qui concerne les types, detection du comportement de `init.php` | Au départ, je pensais que les lignes dans la base de donnée restaient tel quel parce que reference est unique | J'ai bien remarqué la ligne dans schema.sql qui supprime les tables si elles existent |
 |20:15 | 2 | Ajout de query devant la requete sql, et fetchAll pour prendre toutes les lignes concernées. Appel de la fonction `e` défini dans `db.php` pour afficher les valeurs en html. Ajout d'une condition dans la class de la colonne correspondante à l'état pour modifier les couleurs qui s'affichent selon l'état de l'équipement. Ajout d'une dernière condition en cas de liste vide. | Aucune | |
-|16:15 | 3 | - Création d'une fonction insertPret dans db.php pour insérer un pret dans la bdd, recuperation des valeurs POST dans le formulaire et ajout de message en cas de succès et meme d'echec. - Ajout d'une fonction getAllAvailableEquipments. - Ajout de l'id lorsqu'on clique sur le bouton "Emprunter" dans detail.php. Ensuite, j'ai pris le $_GET id dans formulaire.php et mis une condition selected dans la liste deroulante si cet id est différent de 0. - Ajout des conditions pour valider les données à enregistrer telles que les noms obligatoires etc, ajout de message d'erreur. - Ajout de nouvelles variables pour garder les valeurs en cas d'erreur sur les validations. - Ajout d'une fonction validatePret pour la transaction et appel de cette fonction dans formulaire.php. - | - Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. - Je ne sais pas faire de regex concernant la syntaxe de l'email | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. -On utilise `FILTER_VALIDATE_EMAIL` de php. -  |
-| | 4 | | | |
+|16:15 | 3 | - Création d'une fonction insertPret dans db.php pour insérer un pret dans la bdd, recuperation des valeurs POST dans le formulaire et ajout de message en cas de succès et meme d'echec. - Ajout d'une fonction getAllAvailableEquipments. - Ajout de l'id lorsqu'on clique sur le bouton "Emprunter" dans detail.php. Ensuite, j'ai pris le $_GET id dans formulaire.php et mis une condition selected dans la liste deroulante si cet id est différent de 0. - Ajout des conditions pour valider les données à enregistrer telles que les noms obligatoires etc, ajout de message d'erreur. - Ajout de nouvelles variables pour garder les valeurs en cas d'erreur sur les validations. - Ajout d'une fonction validatePret pour la transaction et appel de cette fonction dans formulaire.php. - |- Je ne sais pas faire de regex concernant la syntaxe de l'email | -On utilise `FILTER_VALIDATE_EMAIL` de php. -  |
+|18:30 | 4 | Dans list.php j'ai modifié href qui mène vers detail.php pour rajouter l'id. Ajout d'une fonction getEquipmentById pour prendre l'objet equipement. Ajout d'une condition si l'id n'existe pas et renvoi de 404 en cas d'inexistance avec un message d'erreur. Disable le bouton emprunter si l'etat n'est pas disponible | Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -116,17 +116,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 2
 
 - **Partie / niveau** : Partie 3, niveau 2
-- **Essai seul avant le prompt** : Je voulais faire un disabled sur le bouton "Emprunter" si l'equipement n'etait pas disponible. Mais le bouton est en effet un href qui a juste une class btn et le disabled ne marchait pas
-- **Prompt envoyé** : est ce qu'on peut disabled un bouton href ou pas? meme s'il a une class btn
-- **Réponse retenue** : L'attribut disabled ne fonctionne pas sur un `<a>` c'est réservé aux `<button>`, `<input>` et autres éléments de formulaire.
-Bootstrap propose une classe pour ça : `<a href="#" class="btn btn-primary disabled" aria-disabled="true" tabindex="-1">Emprunter</a>` 
-- **Réponse rejetée ou modifiée** : -
-- **Vérification effectuée** : J'ai effectué un test dans le navigateur en changeant le code et en ajoutant des conditions si l'état n'est pas Disponible
-- **Apprentissage** : Pour une balise `<a>` disabled ne marche pas mais il faut `aria-disabled="true" tabindex="-1"` avec la class `btn btn-primary disabled`
-
-### Échange n° 3
-
-- **Partie / niveau** : Partie 3, niveau 2
 - **Essai seul avant le prompt** : Pour la validation de l'email je ne savais pas comment ecrire un regex avec un `@` pour voir la syntaxe que ça doit etre
 - **Prompt envoyé** : Donne moi un syntaxe de validation de l'email en php
 - **Réponse retenue** : filter_var avec FILTER_VALIDATE_EMAIL est la façon standard de valider un e-mail en PHP. N'essaie pas d'écrire ta propre expression régulière, c'est un nid à erreurs.
@@ -134,6 +123,16 @@ Bootstrap propose une classe pour ça : `<a href="#" class="btn btn-primary disa
 - **Vérification effectuée** : J'ai effectué un test dans le navigateur et le validateur en PHP marche bien
 - **Apprentissage** : POur la validation de l'email, PHP a un validateur qui est `FILTER_VALIDATE_EMAIL`.
 
+### Échange n° 3
+
+- **Partie / niveau** : Partie 4
+- **Essai seul avant le prompt** : Je voulais faire un disabled sur le bouton "Emprunter" si l'equipement n'etait pas disponible. Mais le bouton est en effet un href qui a juste une class btn et le disabled ne marchait pas
+- **Prompt envoyé** : est ce qu'on peut disabled un bouton href ou pas? meme s'il a une class btn
+- **Réponse retenue** : L'attribut disabled ne fonctionne pas sur un `<a>` c'est réservé aux `<button>`, `<input>` et autres éléments de formulaire.
+Bootstrap propose une classe pour ça : `<a href="#" class="btn btn-primary disabled" aria-disabled="true" tabindex="-1">Emprunter</a>` 
+- **Réponse rejetée ou modifiée** : -
+- **Vérification effectuée** : J'ai effectué un test dans le navigateur en changeant le code et en ajoutant des conditions si l'état n'est pas Disponible
+- **Apprentissage** : Pour une balise `<a>` disabled ne marche pas mais il faut `aria-disabled="true" tabindex="-1"` avec la class `btn btn-primary disabled`
 
 ---
 

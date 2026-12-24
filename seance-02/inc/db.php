@@ -50,3 +50,9 @@ function validatePret(PDO $pdo, $equipement_id, $emprunteur, $email, $date_sorti
     insertPret($pdo, $equipement_id, $emprunteur, $email, $date_sortie, $date_retour_prevue, $date_retour_effective, $remarques);
     updateStateEquipment($pdo, $equipement_id);
 }
+
+function getHistoriquePret(PDO $pdo, $equipement_id) {
+    $statement = $pdo->query("SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC");
+    $statement->execute([$equipement_id]);
+    return $statement->fetchAll();
+}
