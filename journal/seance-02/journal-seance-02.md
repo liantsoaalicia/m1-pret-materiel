@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU003335 |
 | **Nom et prénom** | RANDRIAMAHEFA Liantsoa Alicia|
-| **Date** | 23/12/2026 |
+| **Date** | 23/12/2026 et 24/12/2026|
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/liantsoaalicia/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 19:30 | 1 | Ajout du pilote de la base de donnée dans le chemin de connexion, arrangement du script de la base ce qui concerne les types, detection du comportement de `init.php` | Au départ, je pensais que les lignes dans la base de donnée restaient tel quel parce que reference est unique | J'ai bien remarqué la ligne dans schema.sql qui supprime les tables si elles existent |
 |20:15 | 2 | Ajout de query devant la requete sql, et fetchAll pour prendre toutes les lignes concernées. Appel de la fonction `e` défini dans `db.php` pour afficher les valeurs en html. Ajout d'une condition dans la class de la colonne correspondante à l'état pour modifier les couleurs qui s'affichent selon l'état de l'équipement. Ajout d'une dernière condition en cas de liste vide. | Aucune | |
-| | 3 | | | |
+|16:15 | 3 | - Création d'une fonction insertPret dans db.php pour insérer un pret dans la bdd, recuperation des valeurs POST dans le formulaire et ajout de message en cas de succès et meme d'echec. - Ajout d'une fonction getAllAvailableEquipments. - Ajout de l'id lorsqu'on clique sur le bouton "Emprunter" dans detail.php. Ensuite, j'ai pris le $_GET id dans formulaire.php et mis une condition selected dans la liste deroulante si cet id est différent de 0. - Ajout des conditions pour valider les données à enregistrer telles que les noms obligatoires etc, ajout de message d'erreur. - Ajout de nouvelles variables pour garder les valeurs en cas d'erreur sur les validations. | - Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. - Je ne sais pas faire de regex concernant la syntaxe de l'email | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. -On utilise `FILTER_VALIDATE_EMAIL` de php. -  |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -108,20 +108,31 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Partie / niveau** : Partie 2, niveau 1
 - **Essai seul avant le prompt** (durée, résultat) : J'avais mis un bloc de if et j'ai fermé l'accolade dans un bloc php puis j'ai ouvert un nouveau bloc php pour le `else` et ca ne retrouve pas le `if` correspondant à cela. 
 - **Prompt envoyé** : C'est quoi la difference si je met un <?php if { ?> <?php } ?> puis je le ferme comme ca et apres en bas je fais un <?php else { ?> <?php } ?> ? Ca ne trouve pas le if en haut ou bien ? parce que ca dit unexpected token else
-- **Réponse retenue** (résumé) : Oui, c'est exactement ça : ton } a déjà terminé le if en entier. Quand PHP arrive au else, il n'y a plus aucun if ouvert à rattacher — d'où l'erreur.
+- **Réponse retenue** (résumé) : Oui, c'est exactement ça : ton `}` a déjà terminé le if en entier. Quand PHP arrive au else, il n'y a plus aucun if ouvert à rattacher — d'où l'erreur.
 - **Réponse rejetée ou modifiée**, avec la raison : -
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : J'ai juste testé dans vs code et l'erreur a disparu
 - **Apprentissage** (une phrase, avec vos mots) : Je savais que ça ne trouvait pas le if correspondant, mais j'ignorais qu'il y aurait une différence si je commence le `else` dans un nouveau bloc php.
 
 ### Échange n° 2
 
-- **Partie / niveau** : 
-- **Essai seul avant le prompt** : 
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** : Je voulais faire un disabled sur le bouton "Emprunter" si l'equipement n'etait pas disponible. Mais le bouton est en effet un href qui a juste une class btn et le disabled ne marchait pas
+- **Prompt envoyé** : est ce qu'on peut disabled un bouton href ou pas? meme s'il a une class btn
+- **Réponse retenue** : L'attribut disabled ne fonctionne pas sur un `<a>` c'est réservé aux `<button>`, `<input>` et autres éléments de formulaire.
+Bootstrap propose une classe pour ça : `<a href="#" class="btn btn-primary disabled" aria-disabled="true" tabindex="-1">Emprunter</a>` 
+- **Réponse rejetée ou modifiée** : -
+- **Vérification effectuée** : J'ai effectué un test dans le navigateur en changeant le code et en ajoutant des conditions si l'état n'est pas Disponible
+- **Apprentissage** : Pour une balise `<a>` disabled ne marche pas mais il faut `aria-disabled="true" tabindex="-1"` avec la class `btn btn-primary disabled`
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** : Pour la validation de l'email je ne savais pas comment ecrire un regex avec un `@` pour voir la syntaxe que ça doit etre
+- **Prompt envoyé** : Donne moi un syntaxe de validation de l'email en php
+- **Réponse retenue** : filter_var avec FILTER_VALIDATE_EMAIL est la façon standard de valider un e-mail en PHP. N'essaie pas d'écrire ta propre expression régulière, c'est un nid à erreurs.
+- **Réponse rejetée ou modifiée** : -
+- **Vérification effectuée** : J'ai effectué un test dans le navigateur et le validateur en PHP marche bien
+- **Apprentissage** : POur la validation de l'email, PHP a un validateur qui est `FILTER_VALIDATE_EMAIL`.
 
 
 ---

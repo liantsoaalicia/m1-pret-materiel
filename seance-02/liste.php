@@ -3,7 +3,7 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$equipements = getAllEquipments($pdo);
 
 
 ?>
@@ -30,7 +30,7 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
             <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+            <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
           </li>
         </ul>
       </div>

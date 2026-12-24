@@ -15,3 +15,26 @@ function e(?string $texte): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
+
+function insertPret(PDO $pdo, $equipement_id, $emprunteur, $email, $date_sortie, $date_retour_prevue, $date_retour_effective, $remarques) {
+    $sql = "INSERT INTO prets(equipement_id, emprunteur, email, date_sortie, date_retour_prevue, date_retour_effective, remarques) VALUES 
+    (?,?,?,?,?,?,?)";
+    $statement = $pdo->prepare($sql);
+    $statement->execute([$equipement_id, $emprunteur, $email, $date_sortie, $date_retour_prevue, $date_retour_effective, $remarques]);
+}
+
+function getEquipmentById(PDO $pdo, $id) {
+    $statement = $pdo->query('SELECT * FROM equipements WHERE id = ?');
+    $statement->execute([$id]);
+    return $statement->fetch();
+}
+
+function getAllEquipments(PDO $pdo) {
+    $statement = $pdo->query('SELECT * FROM equipements ORDER BY reference');
+    return $statement->fetchAll();
+}
+
+function getAllAvailableEquipments(PDO $pdo) {
+    $statement = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference");
+    return $statement->fetchAll();
+}

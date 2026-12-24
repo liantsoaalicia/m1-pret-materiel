@@ -1,3 +1,17 @@
+<?php 
+require __DIR__ . '/inc/db.php';
+
+if(isset($_GET['id'])) {
+  $id = (int) $_GET['id'];
+} else {
+  $id = 0;
+}
+
+$pdo = connecter();
+$equipment = getEquipmentById($pdo, $id);
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -20,9 +34,23 @@
     
     <div class="card">
         <div class="card-body">
-        <h6 class="card-subtitle mb-2 text-body-secondary">VP-001 · Vidéoprojecteur <span class="badge text-bg-success">Disponible</span> </h6>
-        <p class="card-text">Salle B12 · acheté en 2023</p>
-        <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
+        <h6 class="card-subtitle mb-2 text-body-secondary"><?= $equipment['reference'] ?> · <?= $equipment['designation'] ?> 
+          <span class="<?= 
+            match ($equipment['etat']) {
+              'Disponible' => 'text-bg-success',
+              'Prêté' => 'text-bg-warning',
+              'En panne' => 'text-bg-danger',
+            }
+          ?>">
+            <?= $equipment['etat'] ?>
+          </span> 
+        </h6>
+        <!-- <p class="card-text">Salle B12 · acheté en 2023</p> -->
+        <a href="formulaire.php?id=<?= (int) $equipment['id'] ?>" 
+        class="btn btn-primary <?= $equipment['etat'] !== 'Disponible' ? 'disabled' : '' ?>" 
+        <?= $equipment['etat'] !== 'Disponible' ? 'aria-disabled="true" tabindex="-1"' : '' ?> >
+          Emprunter
+        </a>
     </div>
     </div>
 
