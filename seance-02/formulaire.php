@@ -50,83 +50,68 @@
         }
     }
 
+$titre = 'Nouveau prêt';
+$page = "formulaire";
+include __DIR__ . '/inc/header.php';
+
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Équipements | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-</head>
-<body>
-  <main class="container py-4">
-    <h2>Nouveau prêt</h2>
-    <form action="formulaire.php" method="post">
+<h2>Nouveau prêt</h2>
+<form action="formulaire.php" method="post">
 
-    <div class="mb-3">
-        <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
-        <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= e($emprunter) ?>">
+<div class="mb-3">
+    <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
+    <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= e($emprunter) ?>">
+</div>
+
+<div class="mb-3">
+    <label for="email" class="form-label">E-mail</label>
+    <input type="text" id="email" name="email" class="form-control" value="<?= e($email) ?>">
+</div>
+
+<div class="mb-3">
+    <label for="equipement" class="form-label">Équipement</label>
+    <select id="equipement" name="equipement" class="form-control">
+        <?php foreach($equipments as $e) : ?>
+            <option value="<?= $e['id']?>" <?= $e['id'] == $equipement_id ? 'selected' : '' ?>>
+                <?= e($e['designation']) ?>
+            </option>
+        <?php endforeach ?>
+    </select>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <label for="date_sortie" class="form-label">Date de sortie</label>
+        <input type="date" id="date_sortie" name="date_sortie" class="form-control" value="<?= e($date_sortie) ?>">        
     </div>
 
-    <div class="mb-3">
-        <label for="email" class="form-label">E-mail</label>
-        <input type="text" id="email" name="email" class="form-control" value="<?= e($email) ?>">
+    <div class="col-md-6">
+        <label for="date_retour" class="form-label">Retour prévu</label>
+        <input type="date" id="date_retour" name="date_retour" class="form-control" value="<?= e($date_retour) ?>">
     </div>
+</div>
 
-    <div class="mb-3">
-        <label for="equipement" class="form-label">Équipement</label>
-        <select id="equipement" name="equipement" class="form-control">
-            <?php foreach($equipments as $e) : ?>
-                <option value="<?= $e['id']?>" <?= $e['id'] == $equipement_id ? 'selected' : '' ?>>
-                    <?= e($e['designation']) ?>
-                </option>
+<div class="mb-3">
+    <label for="remarques" class="form-label">Remarques</label>
+    <textarea id="remarques" name="remarques" rows="3" class="form-control"><?= e($remarques) ?></textarea>
+</div>
+
+<button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
+</form>
+
+<?php if ($erreur): ?>
+    <div class="alert alert-danger"><?= e($erreur) ?></div>
+<?php endif; ?>
+
+<?php if (count($erreurs) > 0): ?>
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            <?php foreach ($erreurs as $err): ?>
+                <li><?= e($err) ?></li>
             <?php endforeach ?>
-        </select>
+        </ul>
     </div>
+<?php endif; ?>
 
-    <div class="row">
-        <div class="col-md-6">
-            <label for="date_sortie" class="form-label">Date de sortie</label>
-            <input type="date" id="date_sortie" name="date_sortie" class="form-control" value="<?= e($date_sortie) ?>">        
-        </div>
-    
-        <div class="col-md-6">
-            <label for="date_retour" class="form-label">Retour prévu</label>
-            <input type="date" id="date_retour" name="date_retour" class="form-control" value="<?= e($date_retour) ?>">
-        </div>
-    </div>
-
-    <div class="mb-3">
-        <label for="remarques" class="form-label">Remarques</label>
-        <textarea id="remarques" name="remarques" rows="3" class="form-control"><?= e($remarques) ?></textarea>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
-    </form>
-
-    <?php if ($erreur): ?>
-        <div class="alert alert-danger"><?= e($erreur) ?></div>
-    <?php endif; ?>
-
-    <?php if (count($erreurs) > 0): ?>
-       <div class="alert alert-danger">
-            <ul class="mb-0">
-                <?php foreach ($erreurs as $err): ?>
-                    <li><?= e($err) ?></li>
-                <?php endforeach ?>
-            </ul>
-        </div>
-    <?php endif; ?>
-  </main>  
-
-  <span class="border"></span>
-  <footer class="container py-4">
-    <p class="text-secondary text-center">© 2026 ITUniversity</p>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include __DIR__ . '/inc/footer.php'; ?>

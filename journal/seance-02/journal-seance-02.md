@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |20:15 | 2 | Ajout de query devant la requete sql, et fetchAll pour prendre toutes les lignes concernées. Appel de la fonction `e` défini dans `db.php` pour afficher les valeurs en html. Ajout d'une condition dans la class de la colonne correspondante à l'état pour modifier les couleurs qui s'affichent selon l'état de l'équipement. Ajout d'une dernière condition en cas de liste vide. | Aucune | |
 |16:15 | 3 | - Création d'une fonction insertPret dans db.php pour insérer un pret dans la bdd, recuperation des valeurs POST dans le formulaire et ajout de message en cas de succès et meme d'echec. - Ajout d'une fonction getAllAvailableEquipments. - Ajout de l'id lorsqu'on clique sur le bouton "Emprunter" dans detail.php. Ensuite, j'ai pris le $_GET id dans formulaire.php et mis une condition selected dans la liste deroulante si cet id est différent de 0. - Ajout des conditions pour valider les données à enregistrer telles que les noms obligatoires etc, ajout de message d'erreur. - Ajout de nouvelles variables pour garder les valeurs en cas d'erreur sur les validations. - Ajout d'une fonction validatePret pour la transaction et appel de cette fonction dans formulaire.php. - |- Je ne sais pas faire de regex concernant la syntaxe de l'email | -On utilise `FILTER_VALIDATE_EMAIL` de php. -  |
 |18:30 | 4 | Dans list.php j'ai modifié href qui mène vers detail.php pour rajouter l'id. Ajout d'une fonction getEquipmentById pour prendre l'objet equipement. Ajout d'une condition si l'id n'existe pas et renvoi de 404 en cas d'inexistance avec un message d'erreur. Disable le bouton emprunter si l'etat n'est pas disponible | Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. |
-| | 5 | | | |
+|18:40 | 5 | Creation de header et footer.php, ajout de include des headers et footers dans toutes les pages, modification des liens actives et les titres de chaque page| Aucune | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -58,8 +58,10 @@ On a mis `(int)` devant `$eq['id']` parce que la valeur renvoyé est un String e
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
-
+> Réponse : Entre mes pages, pour l'en-tete il y avait une quarantaine de ligne identiques incluant le header et la navigation. Concernant le footer, il y avait 25 lignes identiques incluant la declaration du footer, le script pour le thème noir et blanc et l'include de bootstrap.
+Include : si la page qu'on demande n'existe pas, la page continue de s'afficher mais PHP affiche une erreur. Require : PHP s'arrete immediatement et rien ne s'affiche.
+Pour le partage de variables entre fichiers, c'est fragile parce que j'ai declaré `$titre` et `$page` par exemple dans header et rien ne garantit que les pages declarent ces variables la ce qui peut etre dangereux. De plus, le nom des variables peuvent etre en double parce que rien ne garantit que ces pages la ont deja des variables portant ces noms.
+ 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
 > Réponse :
