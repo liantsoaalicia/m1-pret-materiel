@@ -56,3 +56,13 @@ function getHistoriquePret(PDO $pdo, $equipement_id) {
     $statement->execute([$equipement_id]);
     return $statement->fetchAll();
 }
+
+function searchEquipment(PDO $pdo, $q) {
+    $sql = "SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference ";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['%' . $q . '%']);
+    return $stmt->fetchAll();
+    //  $sql = "SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference";
+    // echo "<pre>" . e($sql) . "</pre>";   // pour voir la requête
+    // return $pdo->query($sql)->fetchAll();
+}

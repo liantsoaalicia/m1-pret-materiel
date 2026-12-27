@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |16:15 | 3 | - Création d'une fonction insertPret dans db.php pour insérer un pret dans la bdd, recuperation des valeurs POST dans le formulaire et ajout de message en cas de succès et meme d'echec. - Ajout d'une fonction getAllAvailableEquipments. - Ajout de l'id lorsqu'on clique sur le bouton "Emprunter" dans detail.php. Ensuite, j'ai pris le $_GET id dans formulaire.php et mis une condition selected dans la liste deroulante si cet id est différent de 0. - Ajout des conditions pour valider les données à enregistrer telles que les noms obligatoires etc, ajout de message d'erreur. - Ajout de nouvelles variables pour garder les valeurs en cas d'erreur sur les validations. - Ajout d'une fonction validatePret pour la transaction et appel de cette fonction dans formulaire.php. - |- Je ne sais pas faire de regex concernant la syntaxe de l'email | -On utilise `FILTER_VALIDATE_EMAIL` de php. -  |
 |18:30 | 4 | Dans list.php j'ai modifié href qui mène vers detail.php pour rajouter l'id. Ajout d'une fonction getEquipmentById pour prendre l'objet equipement. Ajout d'une condition si l'id n'existe pas et renvoi de 404 en cas d'inexistance avec un message d'erreur. Disable le bouton emprunter si l'etat n'est pas disponible | Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. |
 |18:40 | 5 | Creation de header et footer.php, ajout de include des headers et footers dans toutes les pages, modification des liens actives et les titres de chaque page| Aucune | |
-| | 6 | | | |
+|21:20 | 6 | Ajout d'une fonction de recherche, d'un input de la recherche avec la methode get, test de la concatenation si la recherche abouti, test de la recherche | J'ai eu du mal a comprendre pourquoi `' OR '1'='1` marchait | J'ai mis la requete en echo c'est la que j'ai pu voir comment ca marchait dans telle recherche |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -64,7 +64,7 @@ Pour le partage de variables entre fichiers, c'est fragile parce que j'ai declar
  
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : La requete preparee protege la base au moment de la recherche et l'echappement HTML protege la page contre les attaques html et javascript. Ils ne sont pas interchangeables, l'un protege ta base et l'autre protege l'affichage dans la page. 
 
 ---
 
@@ -85,11 +85,12 @@ Pour le partage de variables entre fichiers, c'est fragile parce que j'ai declar
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : `$sql = "SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference";`
+- **Recherche normale** (valeur saisie et résultat) : j'ai saisi `s`, voici le requete : `SELECT * FROM equipements WHERE designation LIKE '%s%' ORDER BY reference` ca a affiché `Raspberry Pi 4`
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : requete obtenue : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1`%' ORDER BY reference`, ca affiché toutes les equipements dans la base de donnée ce qui est normal parce que dans le LIKE ca ne trouve pas et ca prend ca soit 1=1 ce qui compare le chiffre 1 en string ce qui est toujours vrai, equivaut à SELECT * c'est pour ca que ca affiche toutes les equipements. 
+- **Correction appliquée** (copiez la ligne de code) : 
+    `$sql = "SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference ";`
+- **Résultat après correction** : `?` remplace la valeur recherchee ducoup la requete ne contient plus le texte de l'utilisateur. 
 
 ### Expérience B : faille XSS
 
