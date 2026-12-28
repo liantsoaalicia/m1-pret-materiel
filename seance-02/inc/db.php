@@ -57,14 +57,31 @@ function getHistoriquePret(PDO $pdo, $equipement_id) {
     return $statement->fetchAll();
 }   
 
-function searchEquipment(PDO $pdo, $q) {
-    $sql = "SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference ";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute(['%' . $q . '%']);
-    return $stmt->fetchAll();
-    //  $sql = "SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference";
-    // echo "<pre>" . e($sql) . "</pre>";   // pour voir la requête
-    // return $pdo->query($sql)->fetchAll();
+function searchEquipment(PDO $pdo, $q, $etat) {
+    $conditions = [];
+    $valeurs = [];
+
+    if($q !== '') {
+        $conditions[] = "designation LIKE ?";
+        $valeurs[] = '%' . $q . '%';
+    }
+
+    if($etat !== '') {
+        $conditions[] = "etat = ?";
+        $valeurs[] = $etat;
+    }
+
+    $sql = "SELECT * FROM equipements";
+    
+    if($conditions) {
+        $sql .= " WHERE " . implode(" AND ", $conditions);
+    }
+
+    $sql .= " ORDER BY REFERENCE";
+
+    $statement = $pdo->prepare($sql);
+    $statement->execute($valeurs);
+    return $statement->fetchAll();
 }
 
 function enregistrerRetour(PDO $pdo, $pret_id, $date_retour_effective, $equipement_id) {

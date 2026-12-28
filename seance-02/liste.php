@@ -4,10 +4,11 @@ require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
 $equipements = getAllEquipments($pdo);
-$q = isset($_GET['q']) ? $_GET['q'] : '';
+$designation = isset($_GET['designation']) ? $_GET['designation'] : '';
+$etat = isset($_GET['etat']) ? $_GET['etat'] : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-  $equipements = searchEquipment($pdo, $q);
+  $equipements = searchEquipment($pdo, $designation, $etat);
 }
 
 $titre = 'Équipements';
@@ -16,16 +17,21 @@ include __DIR__ . '/inc/header.php';
 ?>
 
 <h2>Équipements</h2>
-<form method="get" class="mb-3">
-  <div class="input-group">
-    <input type="text" name="q" class="form-control" placeholder="Rechercher une désignation" value="<?= e($q) ?>">
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-5">
+    <input type="text" name="designation" class="form-control" placeholder="Rechercher une désignation" value="<?= e($designation) ?>">
+  </div>
+  <div class="col-md-4">
     <select id="etat" name="etat" class="form-control">
       <option value="">État</option>
       <option value="Disponible">Disponible</option>
       <option value="Prêté">Prêté</option>
       <option value="En panne">En panne</option>
     </select>
+  </div>
+  <div class="col-md-3">
     <button class="btn btn-outline-primary" type="submit">Rechercher</button>
+  </div>
   </div>
 </form>
 

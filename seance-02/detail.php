@@ -35,7 +35,6 @@ include __DIR__ . '/inc/header.php';
           <?= $equipment['etat'] ?>
         </span> 
       </h6>
-      <!-- <p class="card-text">Salle B12 · acheté en 2023</p> -->
       <a href="formulaire.php?id=<?= (int) $equipment['id'] ?>" 
       class="btn btn-primary <?= $equipment['etat'] !== 'Disponible' ? 'disabled' : '' ?>" 
       <?= $equipment['etat'] !== 'Disponible' ? 'aria-disabled="true" tabindex="-1"' : '' ?> >

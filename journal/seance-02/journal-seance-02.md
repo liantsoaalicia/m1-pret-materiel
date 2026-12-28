@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |18:30 | 4 | Dans list.php j'ai modifié href qui mène vers detail.php pour rajouter l'id. Ajout d'une fonction getEquipmentById pour prendre l'objet equipement. Ajout d'une condition si l'id n'existe pas et renvoi de 404 en cas d'inexistance avec un message d'erreur. Disable le bouton emprunter si l'etat n'est pas disponible | Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. |
 |18:40 | 5 | Creation de header et footer.php, ajout de include des headers et footers dans toutes les pages, modification des liens actives et les titres de chaque page| Aucune | |
 |21:20 | 6 | Ajout d'une fonction de recherche, d'un input de la recherche avec la methode get, test de la concatenation si la recherche abouti, test de la recherche | J'ai eu du mal a comprendre pourquoi `' OR '1'='1` marchait | J'ai mis la requete en echo c'est la que j'ai pu voir comment ca marchait dans telle recherche |
-| 13:55 | 7 | Ajout d'une fonction enregistrerRetour en faisant l'update de la date effective et update de l'etat de l'equipement. Ajout d'un input pour mettre la date effective et d'une bouton enregistrer le retour.  | | |
+| 13:55 | 7 | Ajout d'une fonction enregistrerRetour en faisant l'update de la date effective et update de l'etat de l'equipement. Ajout d'un input pour mettre la date effective et d'une bouton enregistrer le retour. Ajout d'une liste deroulante pour l'etat, et modification de la fonction de recherche pour reconnaitre les conditions selon les valeurs transmises ou pas. (J'ai pas vu le 1 au choix ducoup j'en ai fait 2) | Aucune | |
 
 ### Questions posées par le TP
 
@@ -151,10 +151,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Ajout d'un autre champ concernant l'état, modification de la fonction de recherche : declaration de 2 tables, l'un pour la condition et l'autre pour les valeurs qu'on va recevoir apres; 2 conditions `if` pour savoir si designation a ete renseigné ou pas, pareil pour etat. Ensuite si les conditions existent on concatene les requetes et a la fin on ajoute la condition qui ordonne par designation. 
+- **Résultat** (captures dans `journal/seance-02/captures/`) : page de list-nouveau champ.png (le nouveau champ ajouté), page list avec recherche.png (j'ai effectué une recherche qui combine la designation et l'état)
+- **Limites constatées** : -
 
 ---
 
@@ -162,59 +162,59 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET: on peut voir les parametres dans l'url et directement modifier elle sert plutot à lire les valeurs, pour POST : on le voit pas, elle sert surtout à le requete d'insertion qui concerne la base de donnée. J'ai utilisé GET pour la recherche des equipements dans `list.php` et j'ai utilisé POST pour faire un nouveau pret.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Une requête préparée plutôt qu'une concaténation pour éviter les injections SQL.
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> `htmlspecialchars` affiche le texte saisi tel qu'elle dans la page mais elle n'execute pas le code HTML dedans.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Si on reste sur la page de POST ca risquerais d'enregistrer une seconde fois et y aura des doublons dans la base.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> Include : si la page qu'on demande n'existe pas, la page continue de s'afficher mais PHP affiche une erreur. Require : PHP s'arrete immediatement et rien ne s'affiche.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Dans `db.php` je trouve que les fonctions concernant les equipements et les prets sont tous mélangés dedans et ça embrouille un peu l'esprit.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Les failles de la concatenation et vaut mieux utiliser une requete preparee, et aussi je sais separer les div avec row et col-md
+- **Une notion encore floue** : Concernant les margins en bas et tout je ne me souviens pas encore du nom des class.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : -
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. Les fonctions qui se melangent tous dans db.php
+  2. Concernant les listes deroulantes des états, vu qu'il n'y a pas de table état elles sont statiques dans le code ducoup s'il y a un nouvel état il faudra aussi changer ce fichier.
+  3. 
+- **Question à poser en début de séance 3** : -
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé
