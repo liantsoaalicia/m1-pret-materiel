@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 18:30 | 1 | Ajout de index.php dans le dossier public et modification du fichier index. Remplissage des trous dans helpers.php et j'ai enlevéla fonction connecter() qui etait dans `db.php` et j'ai mis la variable pdo en static pour qu'elle ne soit declaré qu'une seule fois en memoire et une fois declare on la reutilise juste au lien de la redeclarer a chaque appel de connecter() | Je ne savais pas trop quoi ecrire dans `helpers.php` | J'ai du me documenter |
 | 19:20 | 2 | Remplissage des trous dans routes, routers. Ajout des fonctions dans `actions.php` pour afficher un echo pour chaque url. Modifications complet de `index.php` pour appeler les composants dans src. | Je ne savais pas comment afficher le echo pour chaque url sauf si je fais des conditions un par un, et aussi le regex dans l'url là je ne sais vraiment pas | Echange avec IA |
-| | 3 | | | |
+|20:03 | 3 | Ajout des fonctions dans `helpers.php`,  | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |

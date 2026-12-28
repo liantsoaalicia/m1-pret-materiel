@@ -1,11 +1,5 @@
 <?php
 
-// Échappe un texte avant affichage dans une page HTML
-function e(?string $texte): string
-{
-    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
-}
-
 function _insertPret(PDO $pdo, $equipement_id, $emprunteur, $email, $date_sortie, $date_retour_prevue, $date_retour_effective, $remarques) {
     $sql = "INSERT INTO prets(equipement_id, emprunteur, email, date_sortie, date_retour_prevue, date_retour_effective, remarques) VALUES 
     (?,?,?,?,?,?,?)";

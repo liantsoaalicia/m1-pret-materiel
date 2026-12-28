@@ -1,21 +1,3 @@
-<?php
-
-require __DIR__ . '/inc/db.php';
-
-$pdo = connecter();
-$equipements = getAllEquipments($pdo);
-$designation = isset($_GET['designation']) ? $_GET['designation'] : '';
-$etat = isset($_GET['etat']) ? $_GET['etat'] : '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-  $equipements = searchEquipment($pdo, $designation, $etat);
-}
-
-$titre = 'Équipements';
-$page = "liste";
-include __DIR__ . '/inc/header.php';
-?>
-
 <h2>Équipements</h2>
 <form method="get" class="row g-2 mb-3">
   <div class="col-md-5">
@@ -58,7 +40,7 @@ include __DIR__ . '/inc/header.php';
                 ?>">
                   <?= e($eq['etat']) ?>
                 </td>
-                <td><a href="detail.php?id=<?= (int) $eq['id'] ?>" class="btn btn-outline-primary">Voir</a></td>
+                <td><a href="<?= url('/equipements/' . (int) $eq['id']) ?>" class="btn btn-outline-primary">Voir</a></td>
               </tr>
             <?php endforeach ?> 
         <?php } else { ?>
@@ -67,5 +49,3 @@ include __DIR__ . '/inc/header.php';
     </tbody>
   </table>
 </div>
-  
-<?php include __DIR__ . '/inc/footer.php'; ?>

@@ -1,23 +1,4 @@
-<?php 
-require __DIR__ . '/inc/db.php';
-
-$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-$pdo = connecter();
-$equipment = $id > 0 ? getEquipmentById($pdo, $id) : false;
-
-if(!$equipment) {
-  http_response_code(404);
-  $erreur = "Cet équipement n'existe pas.";
-} else {
-  $historiques = getHistoriquePret($pdo, $id);
-}
-
-$titre = 'Détails de l\'équipements';
-$page = "liste";
-include __DIR__ . '/inc/header.php';
-?>
-
-<a href="liste.php" class="text-start text-decoration-none">← Retour à la liste</a>
+<a href="<?= url('/equipements') ?>" class="text-start text-decoration-none">← Retour à la liste</a>
 
 <div class="card w-50">
   <?php if (!$equipment): ?>
@@ -35,7 +16,7 @@ include __DIR__ . '/inc/header.php';
           <?= $equipment['etat'] ?>
         </span> 
       </h6>
-      <a href="formulaire.php?id=<?= (int) $equipment['id'] ?>" 
+      <a href="<?= url('/prets/nouveau?equipement_id=' . (int) $equipement['id']) ?>" 
       class="btn btn-primary <?= $equipment['etat'] !== 'Disponible' ? 'disabled' : '' ?>" 
       <?= $equipment['etat'] !== 'Disponible' ? 'aria-disabled="true" tabindex="-1"' : '' ?> >
         Emprunter
@@ -47,7 +28,7 @@ include __DIR__ . '/inc/header.php';
     <?php foreach($historiques as $h) : ?>
       <li> 
         <?= $h['emprunteur'] ?> : <?= $h['date_sortie'] ?> -> <?= $h['date_retour_prevue'] ?> 
-        <form action="retour.php" method="post" class="mt-2">
+        <form action="<?= url('/prets/' . (int) $h['id'] . '/retour') ?>" method="post" class="mt-2">
           <input type="hidden" name="pret_id" value="<?= (int) $h['id'] ?>">          
           <input type="hidden" name="equipement_id" value="<?= (int) $h['equipement_id'] ?>">
 
@@ -69,5 +50,3 @@ include __DIR__ . '/inc/header.php';
     
   <?php endif ?>
 </div>
-
-<?php include __DIR__ . '/inc/footer.php'; ?>

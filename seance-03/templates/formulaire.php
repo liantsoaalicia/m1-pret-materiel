@@ -1,63 +1,5 @@
-<?php 
-    require __DIR__ . '/inc/db.php';
-
-    $pdo = connecter();
-    $equipments = getAllAvailableEquipments($pdo);
-    $erreur = '';
-    $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-    $erreurs = [];
-
-    $emprunter = '';
-    $email = '';
-    $equipement_id = $id;
-    $date_sortie = '';
-    $date_retour = '';
-    $remarques = '';
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $emprunter = $_POST['emprunteur'];
-        $email = $_POST['email'];
-        $equipement_id = $_POST['equipement'];
-        $date_sortie = $_POST['date_sortie'];
-        $date_retour = $_POST['date_retour'];
-        $remarques = $_POST['remarques'];
-
-        if($emprunter === '') {
-            $erreurs[] = "Le nom de l'emprunter est obligatoire.";
-        } if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = "L'email n'est pas valide.";
-        } 
-        
-        if ($date_sortie === '' || $date_retour === '') {
-            $erreurs[] = "Les deux dates sont obligatoires.";
-        } elseif ($date_retour < $date_sortie) {
-            $erreurs[] = "Le retour prévu ne peut pas précéder la sortie.";
-        }
-
-        $equipementChoisi = getEquipmentById($pdo, $equipement_id);
-        if(!$equipementChoisi || $equipementChoisi['etat'] !== 'Disponible') {
-            $erreurs[] = "L'equipement doit etre disponible.";
-        }
-
-        if (!$erreurs) {
-            try {
-                validatePret($pdo, $equipement_id, $emprunter, $email, $date_sortie, $date_retour, NULL, $remarques);
-                header('Location: liste.php');
-                exit;
-            } catch(PDOException $e) {
-                $erreur = "L'enregistrement a échoué.";
-            }
-        }
-    }
-
-$titre = 'Nouveau prêt';
-$page = "formulaire";
-include __DIR__ . '/inc/header.php';
-
-?>
-
 <h2>Nouveau prêt</h2>
-<form action="formulaire.php" method="post">
+<form action="<?= url('/prets/nouveau') ?>" method="post">
 
 <div class="mb-3">
     <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
@@ -113,5 +55,3 @@ include __DIR__ . '/inc/header.php';
         </ul>
     </div>
 <?php endif; ?>
-
-<?php include __DIR__ . '/inc/footer.php'; ?>
