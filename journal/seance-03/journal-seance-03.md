@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 18:30 | 1 | Ajout de index.php dans le dossier public et modification du fichier index. Remplissage des trous dans helpers.php et j'ai enlevéla fonction connecter() qui etait dans `db.php` et j'ai mis la variable pdo en static pour qu'elle ne soit declaré qu'une seule fois en memoire et une fois declare on la reutilise juste au lien de la redeclarer a chaque appel de connecter() | Je ne savais pas trop quoi ecrire dans `helpers.php` | J'ai du me documenter |
-| | 2 | | | |
+| 19:20 | 2 | Remplissage des trous dans routes, routers. Ajout des fonctions dans `actions.php` pour afficher un echo pour chaque url. Modifications complet de `index.php` pour appeler les composants dans src. | Je ne savais pas comment afficher le echo pour chaque url sauf si je fais des conditions un par un, et aussi le regex dans l'url là je ne sais vraiment pas | Echange avec IA |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -53,7 +53,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : `...` decompose un tableau en liste d'arguments. On distingue 404 et 405 parce que pour le cas de 404 la page n'existe vraiment pas et 405 le chemin existe mais la bonne methode n'est pas utilisee. On convertit les parametres en entier parce qu'elles seront utilisées prochainement dans la page.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -96,25 +96,30 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : Je ne sais pas dutout le regex ducoup j'ai demandé à l'IA comment je pouvais capter un chiffre
+- **Prompt envoyé** : Comment reconnaitre un chiffre par regex dans l'url
+- **Réponse retenue (résumé)** : Ce sont des expressions régulières. Décodage des symboles :
+`^`	début de la chaîne
+`$`	fin de la chaîne
+`\d`	un chiffre
+`+`	une fois ou plus
+`( )`	capture — on garde ce morceau
+Donc (\d+) veut dire : un ou plusieurs chiffres, et on les récupère.
+- **Réponse rejetée ou modifiée, avec la raison** : -
+- **Vérification effectuée (documentation, test, relecture du code)** : J'ai fait un test dans le navigateur et ca a marché
+- **Apprentissage (une phrase, avec vos mots)** : `\d` décodage pour les chiffres
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : Je ne savais pas comment je pouvais afficher les echo pour chaque url vu qu'il y avait beaucoup de conditions et j'ai donné la fonction repartir à Claude
+- **Prompt envoyé** : *J'ai montré la fonction répartir* comment je peux afficher les echo pour chaque methode
+- **Réponse retenue (résumé)** : `$action(...array_map('intval', $trouve));` Quand tu mets des parenthèses après une variable qui contient une chaîne, PHP cherche une fonction portant ce nom et l'appelle. C'est ce qu'on appelle une fonction variable.
+- **Réponse rejetée ou modifiée, avec la raison** : -
+- **Vérification effectuée (documentation, test, relecture du code)** : Ca a affiché les echo de chaque fonction selon l'url dans le navigateur
+- **Apprentissage (une phrase, avec vos mots)** : Si on execute une variable avec des `()`, PHP recherche une fonction similaire et l'execute.
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
