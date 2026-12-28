@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |18:30 | 4 | Dans list.php j'ai modifié href qui mène vers detail.php pour rajouter l'id. Ajout d'une fonction getEquipmentById pour prendre l'objet equipement. Ajout d'une condition si l'id n'existe pas et renvoi de 404 en cas d'inexistance avec un message d'erreur. Disable le bouton emprunter si l'etat n'est pas disponible | Je n'arrivais pas à disabled un bouton qui a une balise `a` avec juste `disabled`. | - Il fallait mettre `aria-disabled="true" tabindex="-1"`. |
 |18:40 | 5 | Creation de header et footer.php, ajout de include des headers et footers dans toutes les pages, modification des liens actives et les titres de chaque page| Aucune | |
 |21:20 | 6 | Ajout d'une fonction de recherche, d'un input de la recherche avec la methode get, test de la concatenation si la recherche abouti, test de la recherche | J'ai eu du mal a comprendre pourquoi `' OR '1'='1` marchait | J'ai mis la requete en echo c'est la que j'ai pu voir comment ca marchait dans telle recherche |
-| | 7 | | | |
+| 13:55 | 7 | Ajout d'une fonction enregistrerRetour en faisant l'update de la date effective et update de l'etat de l'equipement. Ajout d'un input pour mettre la date effective et d'une bouton enregistrer le retour.  | | |
 
 ### Questions posées par le TP
 

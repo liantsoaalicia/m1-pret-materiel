@@ -19,6 +19,12 @@ include __DIR__ . '/inc/header.php';
 <form method="get" class="mb-3">
   <div class="input-group">
     <input type="text" name="q" class="form-control" placeholder="Rechercher une désignation" value="<?= e($q) ?>">
+    <select id="etat" name="etat" class="form-control">
+      <option value="">État</option>
+      <option value="Disponible">Disponible</option>
+      <option value="Prêté">Prêté</option>
+      <option value="En panne">En panne</option>
+    </select>
     <button class="btn btn-outline-primary" type="submit">Rechercher</button>
   </div>
 </form>
