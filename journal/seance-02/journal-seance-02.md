@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003335 |
 | **Nom et prénom** | RANDRIAMAHEFA Liantsoa Alicia|
 | **Date** | 23/12/2026 et 24/12/2026|
-| **Durée réelle** | |
+| **Durée réelle** | | 5h (full, si je n'ai pas fait de pause)
 | **Dépôt public** | https://github.com/liantsoaalicia/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | | Seance 2 terminé
 | **Système et version de PHP** | Windows, PHP 8.2.12 |
 
 ---
