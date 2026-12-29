@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 19:20 | 2 | Remplissage des trous dans routes, routers. Ajout des fonctions dans `actions.php` pour afficher un echo pour chaque url. Modifications complet de `index.php` pour appeler les composants dans src. | Je ne savais pas comment afficher le echo pour chaque url sauf si je fais des conditions un par un, et aussi le regex dans l'url là je ne sais vraiment pas | Echange avec IA |
 |20:03 | 3 | Ajout des fonctions dans `helpers.php` (reconnaitre le chemin courant, rediriger vers la vue php, donner l'url, afficher l'erreur et la redirection). Modification des actions à faire lorsqu'on appelle chaque route. Suppression du dossier inc. | Plusieurs erreurs que j'ai du faire face dans la section `erreurs` | - |
 | 20:50 | 4 | Test dans le navigateur et via curl pour les POST des routes données dans le consigne | J'ai eu un 400 Bad request pour le POST d'un pret deja retourné | Ajout d'une condition dans la fonction action de retour pour voir si la date effective existe deja dans la base et retourne 409 |
-| | 5 | | | |
+| 21:15 | 5 | Mise de la base dans le dossier public, test dans le navigateur ce qui a telechargé la base et d'autres test dans le navigateur pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` lorsque la base a ete remise dans le dossier data | Aucune | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -61,7 +61,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : On ne met pas dans public ce que le navigateur peut telecharger, il faut mettre les fichiers de config, les mdp et les bdd dans des dossiers privés en dehors.
 
 ---
 
@@ -84,9 +84,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 ## 4. Expérience de la partie 5 : exposer la base
 
 - **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+code 200, le fichier pret.sqlite a été téléchargé
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : j'ai obtenu 404 not found pour les 3 fichiers
+- **Explication du risque** : Si on met la base dans `public` elle sera exposé à n'importe qui et tout le monde pourrait y avoir accès.
+- **Règle d'architecture retenue** : Ne jamais mettre les fichiers confidentiels dans `public`
 
 ---
 
