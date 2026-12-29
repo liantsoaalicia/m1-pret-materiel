@@ -3,7 +3,7 @@
 
 <div class="mb-3">
     <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
-    <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= e($emprunter) ?>">
+    <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= e($emprunteur) ?>">
 </div>
 
 <div class="mb-3">
@@ -14,7 +14,7 @@
 <div class="mb-3">
     <label for="equipement" class="form-label">Équipement</label>
     <select id="equipement" name="equipement" class="form-control">
-        <?php foreach($equipments as $e) : ?>
+        <?php foreach($equipements as $e) : ?>
             <option value="<?= $e['id']?>" <?= $e['id'] == $equipement_id ? 'selected' : '' ?>>
                 <?= e($e['designation']) ?>
             </option>
@@ -41,10 +41,6 @@
 
 <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
 </form>
-
-<?php if ($erreur): ?>
-    <div class="alert alert-danger"><?= e($erreur) ?></div>
-<?php endif; ?>
 
 <?php if (count($erreurs) > 0): ?>
     <div class="alert alert-danger">

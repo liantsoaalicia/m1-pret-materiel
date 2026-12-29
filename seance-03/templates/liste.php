@@ -31,13 +31,7 @@
               <tr>
                 <td><?= e($eq['reference'])?></td>
                 <td><?= e($eq['designation'])?></td>
-                <td class="<?= 
-                  match ($eq['etat']) {
-                    'Disponible' => 'table-success',
-                    'Prêté' => 'table-warning',
-                    'En panne' => 'table-danger',
-                  } 
-                ?>">
+                <td class="<?=  classe_etat($eq['etat']) ?>">
                   <?= e($eq['etat']) ?>
                 </td>
                 <td><a href="<?= url('/equipements/' . (int) $eq['id']) ?>" class="btn btn-outline-primary">Voir</a></td>

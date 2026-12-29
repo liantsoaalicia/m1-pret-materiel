@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 18:30 | 1 | Ajout de index.php dans le dossier public et modification du fichier index. Remplissage des trous dans helpers.php et j'ai enlevéla fonction connecter() qui etait dans `db.php` et j'ai mis la variable pdo en static pour qu'elle ne soit declaré qu'une seule fois en memoire et une fois declare on la reutilise juste au lien de la redeclarer a chaque appel de connecter() | Je ne savais pas trop quoi ecrire dans `helpers.php` | J'ai du me documenter |
 | 19:20 | 2 | Remplissage des trous dans routes, routers. Ajout des fonctions dans `actions.php` pour afficher un echo pour chaque url. Modifications complet de `index.php` pour appeler les composants dans src. | Je ne savais pas comment afficher le echo pour chaque url sauf si je fais des conditions un par un, et aussi le regex dans l'url là je ne sais vraiment pas | Echange avec IA |
-|20:03 | 3 | Ajout des fonctions dans `helpers.php`,  | | |
+|20:03 | 3 | Ajout des fonctions dans `helpers.php` (reconnaitre le chemin courant, rediriger vers la vue php, donner l'url, afficher l'erreur et la redirection). Modification des actions à faire lorsqu'on appelle chaque route. Suppression du dossier inc. | Plusieurs erreurs que j'ai du faire face dans la section `erreurs` | - |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -57,7 +57,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : on a 4 fichiers pour le contenu, accessible via navigateur appart layout et le fichier qui affiche l'erreur. Les anciennes pages contenait l'appel de require à header et le footer, l'appel de la fonction connection à chaque page et les fonctions déclarés dans db. Le script javascript. Et aussi le fait de ne pas faire de conditions pour les couleurs des etats mais une fonction dans helpers le permet déjà.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -128,8 +128,24 @@ Donc (\d+) veut dire : un ou plusieurs chiffres, et on les récupère.
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+
+|`Fatal error: Uncaught Error: Call to undefined function searchEquipment() in D:\ITU\M1\m1-pret-materiel\seance-03\src\actions.php:15 Stack trace: #0 D:\ITU\M1\m1-pret-materiel\seance-03\src\router.php(18): action_liste() #1 D:\ITU\M1\m1-pret-materiel\seance-03\public\index.php(10): repartir('GET', '/equipements', Array) #2 {main} thrown in D:\ITU\M1\m1-pret-materiel\seance-03\src\actions.php on line 15` | J'ai oublié d'appeler le fichier db.php qui appelle la fonction searchEquipment() |Ajout de require à la ligne 3 de `actions.php` : `require __DIR__ . '/../inc/db.php';`|Ne pas oublier d'appeler le fichier qui declare la fonction|
+
+    
+| `<br /><b>Warning</b>:  Undefined variable $designation in <b>D:\ITU\M1\m1-pret-materiel\seance-03\templates\liste.php</b> on line <b>4</b><br />` | J'avais mis `$q` avant, je l'ai changé par `$designation` et j'ai oublié de le changer dans `actions.php`| Changement de `$q` par `$designation` : ` $designation    = $_GET['designation']    ?? ''; ` | Ne pas change le nom des variables  |
+
+| `<br /><b>Warning</b>:  Undefined variable $emprunter in <b>D:\ITU\M1\m1-pret-materiel\seance-03\templates\formulaire.php</b> on line <b>6</b><br />` | Il manquait un `u` dans le emprunteur que je mettais en value dans `formulaire.php` | ` value="<?= e($emprunteur) ?>"` j'ai mis un value la | Faire attention a l'orthographe |
+
+| `Warning: Undefined variable $equipment in D:\ITU\M1\m1-pret-materiel\seance-03\templates\detail.php on line 4 `| J'ai mis un `equipement` dans la variable dans `actions.php` c'est pour ca que la page ne la trouve pas | J'ai enleve `e` et c'est maintenant `equipment` | Faire attention a l'orthographe |
+
+| `Fatal error: Uncaught ArgumentCountError: Too few arguments to function enregistrerRetour(), 3 passed in D:\ITU\M1\m1-pret-materiel\seance-03\src\actions.php on line 115 and exactly 4 expected in D:\ITU\M1\m1-pret-materiel\seance-03\inc\db.php:71 Stack trace: #0 D:\ITU\M1\m1-pret-materiel\seance-03\src\actions.php(115): enregistrerRetour(Object(PDO), 5, '2027-01-01') #1 D:\ITU\M1\m1-pret-materiel\seance-03\src\router.php(18): action_retour(5) #2 D:\ITU\M1\m1-pret-materiel\seance-03\public\index.php(10): repartir('POST', '/prets/5/retour', Array) #3 {main} thrown in D:\ITU\M1\m1-pret-materiel\seance-03\inc\db.php on line 71` | J'ai oublié de mettre l'equipement id comme argument dans la fonction  | J'ai ajouté un nouvel argument lorsque j'ai appelé la fonction dans actions.php | Bien observer |
+
+
+| |  |  | |
+
+| |  |  | |
+
+
 
 ---
 

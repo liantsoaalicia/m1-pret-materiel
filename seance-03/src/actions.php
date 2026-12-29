@@ -8,12 +8,12 @@ function action_accueil(): void
 function action_liste(): void
 {
     $pdo  = connecter();
-    $q    = $_GET['q']    ?? '';
+    $designation    = $_GET['designation']    ?? '';
     $etat = $_GET['etat'] ?? '';
 
     vue('liste', [
-        'equipements' => searchEquipment($pdo, $q, $etat),
-        'q'           => $q,
+        'equipements' => searchEquipment($pdo, $designation, $etat),
+        'designation'           => $designation,
         'etat'        => $etat,
     ], 'Équipements');
 }
@@ -28,7 +28,7 @@ function action_detail(int $id): void
     }
 
     vue('detail', [
-        'equipement'  => $equipement,
+        'equipment'  => $equipement,
         'historiques' => getHistoriquePret($pdo, $id),
     ], $equipement['reference']);
 }
@@ -98,19 +98,20 @@ function action_enregistrer(): void
     validatePret($pdo, $equipement_id, $emprunteur, $email,
                  $date_sortie, $date_retour, null, $remarques);
 
-    rediriger('/equipements');
+    rediriger('/equipements/'.$choisi['id']);
 }
 
 function action_retour(int $id): void
 {
     $pdo = connecter();
+    $equipement_id = $_POST['equipement_id'];
     $date = $_POST['date_retour_effective'] ?? '';
 
     if ($date === '') {
         erreur(400, "La date de retour est obligatoire.");
     }
 
-    enregistrerRetour($pdo, $id, $date);
+    enregistrerRetour($pdo, $id, $date, $equipement_id);
 
     rediriger('/equipements');
 }

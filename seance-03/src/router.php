@@ -1,13 +1,5 @@
 <?php
 
-function erreur(int $code, string $message): void
-{
-    http_response_code($code);
-    echo '<h1>' . $code . '</h1>';
-    echo '<p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>';
-    exit;
-}
-
 function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;
