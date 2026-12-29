@@ -42,7 +42,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |20:03 | 3 | Ajout des fonctions dans `helpers.php` (reconnaitre le chemin courant, rediriger vers la vue php, donner l'url, afficher l'erreur et la redirection). Modification des actions à faire lorsqu'on appelle chaque route. Suppression du dossier inc. | Plusieurs erreurs que j'ai du faire face dans la section `erreurs` | - |
 | 20:50 | 4 | Test dans le navigateur et via curl pour les POST des routes données dans le consigne | J'ai eu un 400 Bad request pour le POST d'un pret deja retourné | Ajout d'une condition dans la fonction action de retour pour voir si la date effective existe deja dans la base et retourne 409 |
 | 21:15 | 5 | Mise de la base dans le dossier public, test dans le navigateur ce qui a telechargé la base et d'autres test dans le navigateur pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` lorsque la base a ete remise dans le dossier data | Aucune | |
-| | 6 | | | |
+| 21:21 | 6 | Ajout d'une nouvelle fonction dans `route.php` pour reconnaitre un url qui n'a pas de `#^` ni de `$#`. La fonction permet egalement de lire `{id}` et le remplacer par le vrai regex qui permet de reconnaitre les nombres vu qu'on a remplacé les routes par `{id}` au lieu d'utiliser `(/d+)` | Aucune | |
 
 ### Questions posées par le TP
 
@@ -152,10 +152,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Ajout d'une nouvelle fonction dans `route.php` pour permettre d'identifier l'url sans regex de nombre.
+- **Résultat** (captures dans `journal/seance-03/captures/`) : J'ai testé `/equipements/1` apres la modification de la route et on peut apercevoir qu'il construit automatiquement le motif c-a-d que `/equipements/{id}` est trasnformé en `#^/equipements/(\d+)$#`. 
+- **Limites constatées** :Les parametres en chiffre seul fonctionnement vu qu'on a mis `(\d+)` dans la fonction ducoup si je met du texte ca ne marchera pas.  
 
 ---
 
@@ -163,39 +163,39 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entrée unique c'est le point de depart ou toutes les requetes passent. Dans la seance 2, toutes les fichiers etaient exposés juste comme ca.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> C'est parce qu'on a compilé avec la commande `-t public`, ainsi public devient le point d'entree du serveur
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Ca contient l'url courant du navigateur. On utilise `parse_url` pour isoler.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 : la page n'estpas trouvée. 405 : la methode utilisée n'est pas autorisée par exemple ca doit etre POST mais c'est GET qu'on a utilisé. 
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` met l'affichage temporairement en pause. `ob_get_clean()` prend le contenu et remet l'affichage. 
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> les fonctions sont toujours melangés dans db.php 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : la facon de passer par index.php et de faire es actions pour chaque route.
+- **Une notion encore floue** : 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : 40
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
+  1. Toujours les fonctions melangees dans db.php
+  2. Dans actions, on met en meme temps la redirection et les codes metiers. Ce qui peut etre devrait etre séparés dans plusieurs fichiers
   3.
 - **Question à poser en début de séance 4** :
 
@@ -203,20 +203,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé
