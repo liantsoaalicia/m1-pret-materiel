@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/liantsoaalicia/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | Seance 03 terminé |
 | **Système et version de PHP** | Windows, PHP 8.2.12 |
 
 ---
