@@ -104,6 +104,16 @@ function action_enregistrer(): void
 function action_retour(int $id): void
 {
     $pdo = connecter();
+    $pret = getPretById($pdo, $id);
+
+    if(!$pret) {
+        erreur(404, "Ce prêt n'existe pas.");
+    }
+
+    if($pret['date_retour_effective'] !== null) {
+        erreur(409, "Ce prêt a déjà été rendu.");
+    }
+
     $equipement_id = $_POST['equipement_id'];
     $date = $_POST['date_retour_effective'] ?? '';
 

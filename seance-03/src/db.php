@@ -20,6 +20,12 @@ function _insertPret(PDO $pdo, $equipement_id, $emprunteur, $email, $date_sortie
     $statement->execute([$equipement_id, $emprunteur, $email, $date_sortie, $date_retour_prevue, $date_retour_effective, $remarques]);
 }
 
+function getPretById(PDO $pdo, $id) {
+    $statement = $pdo->prepare('SELECT * FROM prets WHERE id = ?');
+    $statement->execute([$id]);
+    return $statement->fetch();
+}
+
 function getEquipmentById(PDO $pdo, $id) {
     $statement = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
     $statement->execute([$id]);

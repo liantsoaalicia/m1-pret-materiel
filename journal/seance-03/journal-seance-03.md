@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 18:30 | 1 | Ajout de index.php dans le dossier public et modification du fichier index. Remplissage des trous dans helpers.php et j'ai enlevéla fonction connecter() qui etait dans `db.php` et j'ai mis la variable pdo en static pour qu'elle ne soit declaré qu'une seule fois en memoire et une fois declare on la reutilise juste au lien de la redeclarer a chaque appel de connecter() | Je ne savais pas trop quoi ecrire dans `helpers.php` | J'ai du me documenter |
 | 19:20 | 2 | Remplissage des trous dans routes, routers. Ajout des fonctions dans `actions.php` pour afficher un echo pour chaque url. Modifications complet de `index.php` pour appeler les composants dans src. | Je ne savais pas comment afficher le echo pour chaque url sauf si je fais des conditions un par un, et aussi le regex dans l'url là je ne sais vraiment pas | Echange avec IA |
 |20:03 | 3 | Ajout des fonctions dans `helpers.php` (reconnaitre le chemin courant, rediriger vers la vue php, donner l'url, afficher l'erreur et la redirection). Modification des actions à faire lorsqu'on appelle chaque route. Suppression du dossier inc. | Plusieurs erreurs que j'ai du faire face dans la section `erreurs` | - |
-| | 4 | | | |
+| 20:50 | 4 | Test dans le navigateur et via curl pour les POST des routes données dans le consigne | J'ai eu un 400 Bad request pour le POST d'un pret deja retourné | Ajout d'une condition dans la fonction action de retour pour voir si la date effective existe deja dans la base et retourne 409 |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -69,15 +69,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | HTTP/1.1 200 OK, page d'accueil| oui |
+| `GET /equipements/` | HTTP/1.1 200 OK, liste de tous les equipements | Oui |
+| `GET /equipements/3?q=x` | HTTP/1.1 200 OK, detail de l'equipement id = 3 | OUi |
+| `GET /equipements/999` | HTTP/1.1 404 Not Found, page d'erreur vu que l'equipement n'existe pas | oui |
+| `GET /equipements/abc` | HTTP/1.1 404 Not Found | oui |
+| `POST /equipements` | HTTP/1.1 405 Method Not Allowed | oui |
+| `GET /prets/3/retour` | HTTP/1.1 405 Method Not Allowed | oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | HTTP/1.1 400 Bad Request | Non ca doit etre 409 |
+| `GET /index.php` | HTTP/1.1 404 Not Found | oui |
 
 ---
 
