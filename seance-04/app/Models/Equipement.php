@@ -14,10 +14,12 @@ class Equipement
 
     public static function tous(string $recherche = ''): array {
         if($recherche) {
+            printf("Recherche : "+ $recherche);
             $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
             $stmt->execute([':recherche' => '%'.$recherche.'%']);
         } else {
-            $stmt = Database::connexion()->prepare('SELECT * FROM equipements ORDER BY reference');
+            printf("Pas de recherche");
+            $stmt = Database::connexion()->query('SELECT * FROM equipements ORDER BY reference');
         }
 
         return $stmt->fetchAll();

@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU003335 |
 | **Nom et prénom** | RANDRIAMAHEFA Liantsoa Alicia  |
-| **Date** | 29/12/2026 |
+| **Date** | 29/12/2026 et 31/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/liantsoaalicia/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
@@ -33,8 +33,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 22:36 | 1 | Remplissage des trous dans Database.php, ajout des fonctions dans le model Equipement | | |
-| | 2 | | | |
+| 22:36 | 1 | Remplissage des trous dans Database.php, ajout des fonctions dans le model Equipement | Aucune | |
+| 10:21 | 2 | Remplissage des trous, deplacement de config, ecriture du script `essai.php` pour print les equipement present dans la base | Aucune | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -117,7 +117,20 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
+| `PHP Fatal error:  Uncaught Error: Class "Database" not found in D:\ITU\M1\m1-pret-materiel\seance-04\init.php:11
+Stack trace:
+#0 {main}
+  thrown in D:\ITU\M1\m1-pret-materiel\seance-04\init.php on line 11
+Fatal error: Uncaught Error: Class "Database" not found in D:\ITU\M1\m1-pret-materiel\seance-04\init.php:11
+Stack trace:
+#0 {main} thrown in D:\ITU\M1\m1-pret-materiel\seance-04\init.php on line 11` | Meme si ca appelle `autoload.php` il faut appeler use l'object Database | `use App\Core\Database` | l'autoload sert à savoir ou trouver la class mais pour l'utiliser il faut un `use` |
+
+| | | | |
+
+| | | | |
+
+| | | | |
+
 | | | | |
 
 ---
