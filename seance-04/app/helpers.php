@@ -25,7 +25,7 @@ function classe_etat(string $etat, string $prefixe = 'table'): string
 
 function url(string $chemin): string
 {
-    return RACINE . $chemin;
+    return BASE_URL . $chemin;
 }
 
 function vue(string $gabarit, array $donnees = [], string $titre = ''): void

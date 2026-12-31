@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | 22:36 | 1 | Remplissage des trous dans Database.php, ajout des fonctions dans le model Equipement | Aucune | |
 | 10:21 | 2 | Remplissage des trous, deplacement de config, ecriture du script `essai.php` pour print les equipement present dans la base | Aucune | |
-| 10:26 | 3 |  | | |
+| 10:26 | 3 | Creation des class `Request`, `Router`, `Controller`, `AccueilController`, `EquipementController`, `PretController` et le model `Pret`. Ensuite j'ai modifie les cibles dans les routes et testé les routes | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -52,7 +52,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : `erreur()` est publique parce que les methodes doivent pouvoir l'appeler a n'importe quel moment. La validation dans le modele permettra de le tester seul en creant un object Pret.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -125,7 +125,7 @@ Fatal error: Uncaught Error: Class "Database" not found in D:\ITU\M1\m1-pret-mat
 Stack trace:
 #0 {main} thrown in D:\ITU\M1\m1-pret-materiel\seance-04\init.php on line 11` | Meme si ca appelle `autoload.php` il faut appeler use l'object Database | `use App\Core\Database` | l'autoload sert à savoir ou trouver la class mais pour l'utiliser il faut un `use` |
 
-| | | | |
+| ` Warning: require(/app/autoload.php): Failed to open stream: No such file or directory in D:\ITU\M1\m1-pret-materiel\seance-04\public\index.php on line 3 Fatal error: Uncaught Error: Failed opening required '/app/autoload.php' (include_path='C:\xampp\php\PEAR') in D:\ITU\M1\m1-pret-materiel\seance-04\public\index.php:3 Stack trace: #0 {main} thrown in D:\ITU\M1\m1-pret-materiel\seance-04\public\index.php on line 3 ` | la variable racine c'etait '' | Je devais changer en `__DIR__ . '/..';` | |
 
 | | | | |
 

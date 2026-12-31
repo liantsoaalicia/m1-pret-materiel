@@ -1,33 +1,52 @@
 <?php
+namespace App\Core;
 
-function motif_depuis_chemin(string $chemin): string
+class Router
 {
-    $motif = preg_quote($chemin, '#');
-    $motif = str_replace('\{id\}', '(\d+)', $motif);
-    return '#^' . $motif . '$#';
-}
+    private array $routes;
 
-function repartir(string $methode, string $chemin, array $routes): void
-{
-    $chemin_connu = false;
-
-    foreach ($routes as [$methode_route, $motif, $action]) {
-        if (preg_match(motif_depuis_chemin($motif), $chemin, $trouve) !== 1) {
-            continue;
-        }
-        $chemin_connu = true;
-
-        if ($methode_route !== $methode) {
-            continue;
-        }
-
-        array_shift($trouve);
-        $action(...array_map('intval', $trouve));
-        return;
+    public function __construct(array $routes)
+    {
+        $this->routes = $routes;
     }
 
-    if ($chemin_connu) {
-        erreur(405, 'Méthode non autorisée pour cette adresse.');
+    public function repartir(Request $requete): void
+    {
+        $chemin  = $requete->chemin();
+        $methode = $requete->methode();
+        $chemin_connu = false;
+
+        foreach ($this->routes as [$methode_route, $motif, $cible]) {
+            if (preg_match($this->motif($motif), $chemin, $trouve) !== 1) {
+                continue;
+            }
+            $chemin_connu = true;
+
+            if ($methode_route !== $methode) {
+                continue;
+            }
+
+            array_shift($trouve);
+
+            [$classe, $action] = $cible;
+            $controleur = new $classe($requete);
+            $controleur->$action(...array_map('intval', $trouve));
+            return;
+        }
+
+        $code = $chemin_connu ? 405 : 404;
+        $message = $chemin_connu
+            ? 'Méthode non autorisée pour cette adresse.'
+            : 'Page introuvable.';
+
+        $controleur = new \App\Controllers\AccueilController($requete);
+        $controleur->erreur($code, $message);
     }
-    erreur(404, 'Page introuvable.');
+
+    private function motif(string $chemin): string
+    {
+        $motif = preg_quote($chemin, '#');
+        $motif = str_replace('\{id\}', '(\d+)', $motif);
+        return '#^' . $motif . '$#';
+    }
 }
