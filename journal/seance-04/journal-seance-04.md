@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | 22:36 | 1 | Remplissage des trous dans Database.php, ajout des fonctions dans le model Equipement | Aucune | |
 | 10:21 | 2 | Remplissage des trous, deplacement de config, ecriture du script `essai.php` pour print les equipement present dans la base | Aucune | |
-| | 3 | | | |
+| 10:26 | 3 |  | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle la fonction du chargeur lorsque il rencontre une class qu'il n'a jamais entendu, si le nom du fichier ne correspond pas au nom de la classe PHP leve une exception `class not found`
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
